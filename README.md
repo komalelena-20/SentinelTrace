@@ -1,65 +1,61 @@
-# 🛡️ SentinelTrace
-### AI-Assisted Intelligent File Integrity Monitoring & Threat Detection System
+# SentinelTrace — starter prototype
 
-SentinelTrace is a Python-based cybersecurity project designed to monitor files, detect unauthorized changes, and identify potentially suspicious file activities.
+SentinelTrace is a defensive file-integrity monitoring prototype. It watches a local test folder, compares files against a trusted SHA-256 baseline, records detected changes, assigns a transparent heuristic risk score, and displays an incident explanation.
 
-It uses SHA-256 hashing to verify file integrity and provides a dashboard to visualize detected events, risk levels, and file activity.
+## 1. Requirements
+- Python 3.10 or newer
+- Internet connection for the first dependency installation
 
----
+## 2. Setup (Windows)
+Open Command Prompt or the VS Code terminal inside this folder:
 
-## 🚀 Project Overview
+```bash
+py -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
 
-Important files can be vulnerable to unauthorized modification, deletion, or suspicious activities. Manually checking file integrity is time-consuming and inefficient.
+If `py` is not recognized, try `python` instead.
 
-SentinelTrace addresses this problem through automated file monitoring, hash-based integrity verification, risk assessment, and centralized event tracking.
+## 3. Open the dashboard
+Visit: http://127.0.0.1:5000
 
-## ✨ Key Features
+## 4. Try a safe demonstration
+1. Put a few sample text files inside `monitored_files`.
+2. Click **Create / Update Baseline**.
+3. Edit or add a sample file inside `monitored_files`.
+4. Refresh the dashboard and inspect **Tamper history**.
 
-- **Real-Time File Monitoring:** Detects file creation, modification, and deletion.
-- **SHA-256 Hash Verification:** Generates cryptographic hashes to identify file changes.
-- **Smart Risk Scoring:** Assigns risk scores to detected events.
-- **Risk Classification:** Categorizes events into LOW, MEDIUM, HIGH, and CRITICAL levels.
-- **Security Dashboard:** Displays file monitoring information and security statistics.
-- **Data Visualization:** Presents security event analytics through graphical charts.
-- **Tamper History:** Maintains a record of detected file activities.
-- **Folder Monitoring:** Supports monitoring of configured folders.
+Use only files you own or have permission to monitor. Do not use real passwords, private keys, or confidential documents in the demo.
 
-## 🛠️ Technologies Used
+## Features in this starter
+- SHA-256 file integrity checking
+- Detection of created, modified, deleted, and moved files
+- SQLite tamper/event history
+- Heuristic smart risk scoring (0–100)
+- Rule-based incident explanation
+- Flask dashboard and monitoring controls
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Flask | Backend web framework |
-| Watchdog | Real-time file system monitoring |
-| SHA-256 | File integrity verification |
-| SQLite | Event and monitoring data storage |
-| HTML5 & CSS3 | Frontend design |
-| JavaScript | Dashboard interactions |
-| Chart.js | Data visualization |
+## Important design note
+The first version uses deterministic rules for risk scoring and incident explanations. It does **not** yet call a generative AI model. This makes the initial prototype predictable and easy to explain. A later phase can add IBM Bob-assisted development and an optional AI API integration. IBM Bob is a coding assistant, not the runtime AI engine for the deployed application.
 
-## ⚙️ Project Architecture
+## Current limitations to improve next
+- Add authentication and role-based access.
+- Add file-size/type filters and ignore rules.
+- Improve event de-duplication for operating-system event bursts.
+- Add exportable incident reports.
+- Add a secure, opt-in AI explanation provider with secrets stored in environment variables.
+- Add tests for baseline, modify, delete, and restore scenarios.
 
-1. **File Monitoring:** Watchdog observes the configured directories.
-2. **Hash Generation:** SHA-256 generates file hashes.
-3. **Change Detection:** The system identifies file creation, modification, and deletion.
-4. **Risk Assessment:** Detected events are evaluated and assigned risk levels.
-5. **Database Storage:** Event information is stored in SQLite.
-6. **Dashboard Visualization:** Flask displays monitoring results and security analytics.
-
-## 📂 Project Structure
-
-```text
+## Project structure
+```
 SentinelTrace/
-│
-├── app.py
-├── templates/
-│   └── dashboard.html
-│
-├── static/
-│   ├── style.css
-│   └── script.js
-│
-├── monitored_files/
-├── requirements.txt
-├── README.md
-└── .git
+  app.py
+  requirements.txt
+  README.md
+  IBM_BOB_PROMPT.md
+  monitored_files/
+  templates/dashboard.html
+  static/style.css
+```

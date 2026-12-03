@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.vscode/
+.DS_Store
+
+monitored_files/*
+!monitored_files/.gitkeep
+
+monitored_files2/*
+!monitored_files2/.gitkeep
